@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de clicks!</title>
+    <style>
+        body {
+            height: 90vh;
+            font-family: sans-serif;
+            padding: 16px 30px;
+            border-radius: 10px;
+            background-color: rgb(194, 248, 248);
+            box-shadow: 0px 20px rgb(135, 205, 219); 
+        }
+
+        #contenedor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+        }
+
+        #titulo {
+            bottom: 70%;
+            position: absolute;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: navy;
+            background-color: lightblue;
+            box-shadow: 0px 5px rgb(91, 165, 190);
+        }
+
+        button {
+            top: 52%;
+            position: absolute;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            color: whitesmoke;;
+            background-color: rgb(85, 136, 230);
+            cursor: pointer;
+            box-shadow: 0px 5px rgb(61, 96, 162);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: rgb(60, 100, 180);
+            scale: 1.05;
+        }
+
+        #contador {
+            top: 34%;
+            position: absolute;
+            font-size: 25px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background-color: lightskyblue;  
+            color: navy;
+            box-shadow: 0px 5px rgb(91, 165, 190);      
+        }
+
+        #mensaje-10-clicks, #mensaje-100-clicks {
+            display: none;
+            top: 70%;
+            opacity: 1;
+            transition: opacity 2s ease;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            font-size: 20px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: rgba(254, 225, 63, 0.963);
+            box-shadow: 0px 5px rgb(200, 155, 30);
+        }
+
+        #mensaje-10-clicks.fade-out, #mensaje-100-clicks.fade-out {
+            opacity: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px 15px;
+            }
+
+            #titulo {
+                font-size: 18px;
+                padding: 8px 15px;
+            }
+
+            #contador {
+                font-size: 20px;
+                padding: 15px 23px;
+            }
+
+            button {
+                font-size: 18px;
+                padding: 14px 17px;
+            }
+
+            #mensaje-10-clicks, #mensaje-100-clicks {
+                font-size: 20px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="contenedor">
+    <div id="titulo">
+        <h1>Contador de clicks</h1>
+    </div>
+    <p id="contador">0</p>
+    <button onclick="contadorClicks()">Click me!</button>
+
+    <div id="mensaje-10-clicks"></div>
+    <div id="mensaje-100-clicks"></div>
+    </div>
+    
+
+    <script>
+        let contador = 0;
+
+        function contadorClicks() {
+            contador++;
+            document.getElementById("contador").innerText = contador;
+
+            if (contador === 10) {
+            document.getElementById("mensaje-10-clicks").style.display = "block";
+            document.getElementById("mensaje-10-clicks").innerText = "¡Has llegado a los 10 clicks, Sopapollo!";
+
+            setTimeout(() => {
+                document.getElementById("mensaje-10-clicks").classList.add("fade-out");
+            }, 4000);
+
+            setTimeout(() => {
+                document.getElementById("mensaje-10-clicks").style.display = "none";
+            }, 6000);
+
+            }
+
+            if (contador === 100) {
+            document.getElementById("mensaje-100-clicks").style.display = "block";
+            document.getElementById("mensaje-100-clicks").innerText = "¡Has llegado a los 100 clicks, Sopapollo!";
+
+            setTimeout(() => {
+                document.getElementById("mensaje-10-clicks").classList.add("fade-out");
+            }, 4000);
+
+            setTimeout(() => {
+                document.getElementById("mensaje-100-clicks").classList.add("fade-out");
+            }, 4000);
+
+            setTimeout(() => {
+                document.getElementById("mensaje-100-clicks").style.display = "none";
+            }, 6000);
+            }
+        }
+
+        
+
+       
+    </script>
+</body>
+</html>
